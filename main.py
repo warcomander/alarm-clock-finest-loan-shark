@@ -16,14 +16,22 @@ DESTINATION = "/output/entry.txt"
 
 
 def validate(text: str) -> str:
+    """Enforce the published gate plus the review's own structure.
+
+    The gate allows 1-140 UTF-8 characters on one line; the structure
+    checks keep the verdict first and the collection punch last, so a
+    future edit cannot silently break the joke's timing.
+    """
     if not 1 <= len(text) <= 140:
         raise ValueError(f"entry is {len(text)} characters, gate is 1-140")
     if text != text.strip() or "\n" in text or "\r" in text:
         raise ValueError("entry must be one trimmed line")
     if not text.startswith("Five stars:"):
         raise ValueError("review verdict must open the line")
-    if "6:39" not in text or "loan shark" not in text:
-        raise ValueError("collection time and lender must both appear")
+    if "nine minutes on credit" not in text:
+        raise ValueError("the borrowed snooze must be named")
+    if "6:39" not in text or not text.endswith("loan shark on my nightstand."):
+        raise ValueError("collection time and lender punch must close the line")
     return text
 
 
